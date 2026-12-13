@@ -147,6 +147,7 @@ https://github.com/user-attachments/assets/972d44e3-1e83-4e8e-8250-64285684857e
 <details open>
 <summary><b>Click to expand full navigation</b></summary>
 
+- [📚 Engineering & Architecture Documentation](#-engineering--architecture-documentation)
 - [💡 Why I Built NexPOS](#-why-i-built-nexpos)
 - [✨ Key Features](#-key-features)
 - [👥 User Roles & Access Control Matrix](#-user-roles--access-control-matrix)
@@ -165,6 +166,21 @@ https://github.com/user-attachments/assets/972d44e3-1e83-4e8e-8250-64285684857e
 - [📄 License](#-license)
 
 </details>
+
+---
+
+## 📚 Engineering & Architecture Documentation
+
+Deep-dive technical documentation verified directly against the `pos-backend` and `pos-frontend` codebases:
+
+| Document | Focus Area | Link |
+|---|---|---|
+| **Product Requirements (PRD)** | Retail problem statement, 6-role personas, functional flows & scope boundaries | [docs/PRD.md](./docs/PRD.md) |
+| **High-Level Design (HLD)** | End-to-end architecture, multi-tenancy, WebSocket telemetry, ADRs & 10x scaling | [docs/HLD.md](./docs/HLD.md) |
+| **Low-Level Design (LLD)** | Sequence/state diagrams, deadlock-free `PESSIMISTIC_WRITE` locks & Interview Q&A | [docs/LLD.md](./docs/LLD.md) |
+| **Database Schema & ERD** | Full 30-entity ERD, table breakdown, indexing, N+1 prevention & migration notes | [docs/DATABASE_SCHEMA.md](./docs/DATABASE_SCHEMA.md) |
+| **API & RBAC Security** | Security filter chain, 24h JWT revocation, Bucket4j limits, RBAC matrix & endpoints | [docs/API_AND_SECURITY.md](./docs/API_AND_SECURITY.md) |
+| **Testing & Edge Cases** | Inventory of 12 JUnit suites, 18 critical edge-case test scenarios & test pyramid | [docs/TESTING.md](./docs/TESTING.md) |
 
 ---
 
@@ -370,6 +386,12 @@ flowchart TD
 ```plaintext
 POS--SYSTEM/
 ├── docs/
+│   ├── PRD.md                             # Product requirements, personas & scope
+│   ├── HLD.md                             # System architecture, ADRs & scaling
+│   ├── LLD.md                             # Sequence/state diagrams & concurrency
+│   ├── DATABASE_SCHEMA.md                 # 30-entity ERD, indexes & migrations
+│   ├── API_AND_SECURITY.md                # Filter chain, RBAC matrix & API ref
+│   ├── TESTING.md                         # Test suite audit & edge-case matrix
 │   ├── screenshots/
 │   │   ├── 01-landing-page.png            # Full-page landing & pricing calculator
 │   │   ├── 02-login-page.png              # Glassmorphic auth portal
